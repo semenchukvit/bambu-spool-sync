@@ -1,0 +1,17 @@
+[Unit]
+Description=Bambu spool sync (Filament Library remaining weight)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/var/lib/spool-sync/auth.json
+
+[Service]
+User=spoolsync
+Environment=SPOOL_SYNC_DATA=/var/lib/spool-sync
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/default/spool-sync
+ExecStart=/usr/bin/python3 /opt/spool-sync/spool_sync.py run $ARGS
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target
